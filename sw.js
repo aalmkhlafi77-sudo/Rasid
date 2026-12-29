@@ -1,9 +1,12 @@
-const CACHE_NAME = 'rasid-calculator-v4';
+const CACHE_NAME = 'rasid-calculator-v6';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './clipboard.js',
+  './shortcuts.js',
+  './result-actions.js',
   './calculator.js',
   './results.js',
   './session.js',

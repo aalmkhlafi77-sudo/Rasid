@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09111f">
   <title>راصد</title>
-  <link rel="manifest" href="manifest.webmanifest">
+<!-- PWA_ONLY_START -->
+<link rel="manifest" href="manifest.webmanifest">
+<!-- PWA_ONLY_END -->
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -13,7 +15,7 @@
   <div class="app-shell" id="appShell">
     <header class="topbar">
       <div class="brand-block">
-        <div class="brand-mark" aria-hidden="true">ر</div>
+        <div class="brand-mark" aria-hidden="true">R52</div>
         <div>
           <h1>راصد</h1>
           <p>تصميم / عبدالله المخلافي 2026</p>
@@ -35,6 +37,8 @@
           <div class="mini-actions">
             <button id="selectAll" type="button">&#1578;&#1581;&#1583;&#1610;&#1583; &#1575;&#1604;&#1603;&#1604;</button>
             <button id="clearSelection" type="button">&#1573;&#1604;&#1594;&#1575;&#1569;</button>
+            <button id="deleteSelectedResults" type="button">&#1581;&#1584;&#1601; &#1575;&#1604;&#1605;&#1581;&#1583;&#1583;</button>
+            <button id="clearResults" type="button">&#1605;&#1587;&#1581; &#1575;&#1604;&#1603;&#1604;</button>
           </div>
         </div>
         <div class="results-list" id="resultsList"></div>
@@ -104,9 +108,9 @@
                 <option value="6">6</option>
               </select>
             </label>
-            <label><input id="soundNumbers" type="checkbox" checked> &#1589;&#1608;&#1578; &#1575;&#1604;&#1571;&#1585;&#1602;&#1575;&#1605;</label>
-            <label><input id="soundOperators" type="checkbox" checked> &#1589;&#1608;&#1578; &#1575;&#1604;&#1593;&#1605;&#1604;&#1610;&#1575;&#1578;</label>
-            <label><input id="soundEquals" type="checkbox" checked> &#1589;&#1608;&#1578; &#1610;&#1587;&#1575;&#1608;&#1610;</label>
+            <label class="sound-toggle"><input id="soundNumbers" type="checkbox" checked> <span>&#1589;&#1608;&#1578; &#1575;&#1604;&#1571;&#1585;&#1602;&#1575;&#1605;</span></label>
+            <label class="sound-toggle"><input id="soundOperators" type="checkbox" checked> <span>&#1589;&#1608;&#1578; &#1575;&#1604;&#1593;&#1605;&#1604;&#1610;&#1575;&#1578;</span></label>
+            <label class="sound-toggle"><input id="soundEquals" type="checkbox" checked> <span>&#1589;&#1608;&#1578; &#1610;&#1587;&#1575;&#1608;&#1610;</span></label>
           </div>
         </details>
       </section>

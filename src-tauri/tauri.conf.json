@@ -1,0 +1,48 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Rasid",
+  "version": "1.2.0",
+  "identifier": "com.abdullahalmkhlafi.rasid",
+  "build": {
+    "frontendDist": "../dist",
+    "beforeDevCommand": "npm run desktop:prepare",
+    "beforeBuildCommand": "npm run desktop:prepare"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "راصد",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1100,
+        "minHeight": 700,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+  "active": true,
+  "targets": [
+    "nsis"
+  ],
+  "publisher": "Abdullah Almkhlafi",
+  "icon": [
+    "icons/32x32.png",
+    "icons/128x128.png",
+    "icons/128x128@2x.png",
+    "icons/icon.ico"
+  ],
+  "windows": {
+    "nsis": {
+      "installMode": "currentUser",
+      "startMenuFolder": "Rasid"
+    }
+  }
+}
+}
