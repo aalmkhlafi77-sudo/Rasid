@@ -6,7 +6,7 @@ import {
   shouldResetResultSequence,
   UndoManager
 } from './session.js';
-import { readClipboardText } from './clipboard.js';
+import { readClipboardText, writeClipboardText } from './clipboard.js';
 import { getShortcutAction } from './shortcuts.js';
 import {
   clearStoredResults,
@@ -229,6 +229,7 @@ function renderPinned() {
 
 function renderGroup() {
   const selected = store.getSelected();
+  $('groupCopyStatus').textContent = '';
 
   $('selectedCount').textContent =
     String(selected.length);
@@ -544,7 +545,7 @@ async function copyValue(
   }
 
   try {
-    await navigator.clipboard.writeText(
+    await writeClipboardText(
       String(value)
     );
 
@@ -711,6 +712,26 @@ $('copyResult').addEventListener(
   () => copyValue()
 );
 
+$('copyGroupTotal').addEventListener('click', async () => {
+  try {
+    await writeClipboardText($('groupTotal').textContent);
+    $('groupCopyStatus').textContent = 'تم نسخ الإجمالي';
+  } catch {
+    $('groupCopyStatus').textContent = 'تعذر نسخ الإجمالي';
+  }
+});
+
+$('designerLink').addEventListener('click', async (event) => {
+  const invoke = globalThis.window?.__TAURI__?.core?.invoke;
+  if (!invoke) return;
+  event.preventDefault();
+  try {
+    await invoke('open_designer_site');
+  } catch {
+    showError('تعذر فتح صفحة المصمم');
+  }
+});
+
 $('pasteValue').addEventListener(
   'click',
   pasteNumber
@@ -834,7 +855,10 @@ document.addEventListener(
     const key = event.key;
     const shortcutAction = getShortcutAction(event);
 
+    if (key === 'Enter' && event.target.closest('a, button')) return;
+
     if (shortcutAction === 'copy') {
+      if (window.getSelection()?.toString()) return;
       event.preventDefault();
       copyValue();
       return;

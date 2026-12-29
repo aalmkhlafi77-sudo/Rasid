@@ -18,7 +18,7 @@
         <div class="brand-mark" aria-hidden="true">R52</div>
         <div>
           <h1>راصد</h1>
-          <p>تصميم / عبدالله المخلافي 2026</p>
+          <p>تصميم / <a id="designerLink" href="https://almkhlafi.carpetbazar.org/" target="_blank" rel="noopener noreferrer">عبدالله المخلافي</a> 2026</p>
         </div>
       </div>
       <div class="top-actions">
@@ -51,8 +51,12 @@
           <div class="selected-chips" id="selectedChips"></div>
           <div class="group-total-row">
             <span>&#1575;&#1604;&#1573;&#1580;&#1605;&#1575;&#1604;&#1610;</span>
-            <strong id="groupTotal">0</strong>
+            <div class="group-total-value">
+              <strong id="groupTotal">0</strong>
+              <button id="copyGroupTotal" type="button" aria-label="نسخ الإجمالي">نسخ</button>
+            </div>
           </div>
+          <div id="groupCopyStatus" class="group-copy-status" role="status" aria-live="polite"></div>
           <div class="group-buttons" role="group" aria-label="&#1593;&#1605;&#1604;&#1610;&#1575;&#1578; &#1593;&#1604;&#1609; &#1575;&#1604;&#1606;&#1578;&#1575;&#1574;&#1580; &#1575;&#1604;&#1605;&#1581;&#1583;&#1583;&#1577;">
             <button type="button" data-group-op="add">&#1580;&#1605;&#1593;</button>
             <button type="button" data-group-op="subtract">&#1591;&#1585;&#1581;</button>

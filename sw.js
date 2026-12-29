@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rasid-calculator-v6';
+const CACHE_NAME = 'rasid-calculator-v7';
 const ASSETS = [
   './',
   './index.html',

@@ -177,6 +177,17 @@ h1 {
   font-size: .76rem;
 }
 
+.brand-block a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.brand-block a:hover,
+.brand-block a:focus-visible {
+  color: #f2dfac;
+}
+
 @keyframes brand-pulse {
   0%,
   100% {
@@ -493,6 +504,30 @@ h1 {
   direction: ltr;
   color: #f2dfac;
   font-size: 1.06rem;
+}
+
+.group-total-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.group-total-value strong {
+  overflow-wrap: anywhere;
+}
+
+.group-total-value button {
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 3px 10px;
+  font-size: .75rem;
+}
+
+.group-copy-status:not(:empty) {
+  color: #f2dfac;
+  font-size: .75rem;
+  margin: 0 0 9px;
 }
 
 .group-buttons {

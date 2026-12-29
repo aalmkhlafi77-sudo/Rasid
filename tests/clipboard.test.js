@@ -15,13 +15,14 @@ function restoreGlobal(name, descriptor) {
   delete globalThis[name];
 }
 
-function setClipboardEnvironment({ tauriReadText, browserReadText }) {
+function setClipboardEnvironment({ tauriReadText, browserReadText, tauriWriteText, browserWriteText }) {
   Object.defineProperty(globalThis, 'window', {
-    value: tauriReadText
+    value: tauriReadText || tauriWriteText
       ? {
           __TAURI__: {
             clipboardManager: {
-              readText: tauriReadText
+              readText: tauriReadText,
+              writeText: tauriWriteText
             }
           }
         }
@@ -30,10 +31,11 @@ function setClipboardEnvironment({ tauriReadText, browserReadText }) {
   });
 
   Object.defineProperty(globalThis, 'navigator', {
-    value: browserReadText
+    value: browserReadText || browserWriteText
       ? {
           clipboard: {
-            readText: browserReadText
+            readText: browserReadText,
+            writeText: browserWriteText
           }
         }
       : {},
@@ -72,4 +74,23 @@ test('readClipboardText falls back to browser clipboard outside Tauri', async ()
   const { readClipboardText } = await importClipboardModule();
 
   assert.equal(await readClipboardText(), '125');
+});
+
+test('writeClipboardText uses Tauri clipboard for the displayed total', async () => {
+  let copied;
+  setClipboardEnvironment({
+    tauriWriteText: async value => { copied = value; },
+    browserWriteText: async () => { throw new Error('unexpected browser clipboard'); }
+  });
+  const { writeClipboardText } = await importClipboardModule();
+  await writeClipboardText('11,312');
+  assert.equal(copied, '11,312');
+});
+
+test('writeClipboardText uses the browser clipboard when outside Tauri', async () => {
+  let copied;
+  setClipboardEnvironment({ browserWriteText: async value => { copied = value; } });
+  const { writeClipboardText } = await importClipboardModule();
+  await writeClipboardText('0');
+  assert.equal(copied, '0');
 });
