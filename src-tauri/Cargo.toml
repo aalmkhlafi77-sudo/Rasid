@@ -1,6 +1,6 @@
 [package]
 name = "rasid"
-version = "1.2.0"
+version = "1.2.1"
 description = "Rasid smart calculator"
 authors = ["Abdullah Almkhlafi"]
 edition = "2021"
